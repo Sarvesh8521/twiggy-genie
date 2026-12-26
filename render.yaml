@@ -1,27 +1,26 @@
+
 services:
   - type: web
     name: twiggy-genie
     runtime: python
-    plan: starter
+    plan: free
+    region: singapore
+
     buildCommand: pip install -r requirements.txt
+
     startCommand: uvicorn main:app --host 0.0.0.0 --port $PORT --proxy-headers --forwarded-allow-ips=*
+
     healthCheckPath: /health
-    disk:
-      name: twiggy-data
-      mountPath: /var/data
-      sizeGB: 1
+
     envVars:
       - key: ENVIRONMENT
         value: production
+
       - key: PYTHON_VERSION
         value: 3.11.11
+
       - key: DATABASE_PATH
-        value: /var/data/twiggy.sqlite3
+        value: /tmp/twiggy.sqlite3
+
       - key: AUTH_SECRET
         generateValue: true
-      - key: LLM_API_KEY
-        sync: false
-      - key: LLM_BASE_URL
-        sync: false
-      - key: LLM_MODEL
-        sync: false
